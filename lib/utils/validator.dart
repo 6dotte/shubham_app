@@ -1,0 +1,53 @@
+import 'package:easy_localization/easy_localization.dart';
+import 'package:shubham_app/utils/utils.dart';
+
+class Validator {
+  /// mobile number
+  static String? validateMobile(String? value) {
+    if (value == null || value.isEmpty) {
+      return Strings.pleaseEnterMobileNumber.tr();
+    } else if (!RegExp(r'^\d{10}$').hasMatch(value)) {
+      return Strings.validationMobileNumber.tr();
+    } else {
+      return null;
+    }
+  }
+
+
+  /// password
+  static String? validatePassword(String value) {
+    String errorMsg = Strings.pleaseEnterPassword.tr();
+    if (value == "") {
+      return errorMsg;
+    }
+
+    if (value != "") {
+      if (value.length < 8) {
+        errorMsg = Strings.validationPassword.tr();
+        return errorMsg;
+      }
+      if (!RegExp(r'[0-9]').hasMatch(value)) {
+        return Strings.passwordContainNumber.tr();
+      }
+
+      if (!RegExp(r'[!@#\$&*~%^()_+=|<>?{}\[\]\/\\\-]').hasMatch(value)) {
+        return Strings.passwordContainSpecialCharacter.tr();
+      }
+      return null;
+    }
+
+    return errorMsg;
+  }
+  static String? validateConfirmPassword(String value, String originalPassword) {
+    if (value.isEmpty) {
+      return Strings.pleaseEnterConfirmPassword.tr();
+    }
+
+    if (value != originalPassword) {
+      return Strings.confirmPasswordNotMatch.tr();
+    }
+
+    return null;
+  }
+
+}

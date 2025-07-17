@@ -1,0 +1,77 @@
+class Strings{
+  static const appName = "Shubham";
+  static const selectLanDes = "Select Your Preferred Language";
+  static const introTextOne = "Welcome to Shubham Fertilizers & Chemicals";
+  static const introTextTwo = "Where we believe that every seed holds the promise of a lush and abundant future. Let's nourish the earth together!";
+  static const mobileNumber = "Mobile Number";
+  static const pleaseEnterMobileNumber = "Please enter mobile number";
+  static const validationMobileNumber = "Enter a valid 10-digit mobile number";
+  static const password = "Password";
+  static const pleaseEnterPassword = "Please enter password";
+  static const validationPassword = "Password must contain at least 8 characters.";
+  static const forgetPassword= "Forgot Password";
+  static const login= "Log In";
+  static const doNotHaveAnAccount= "Don’t have an account?";
+  static const signUp= "Sign Up";
+  static const otpVerification= "OTP Verification";
+  static const verify= "Verify";
+  static const bySignUpYouAreAgreeToOur= "By Sign Up, You’re agree to our ";
+  static const termsAndCondition= "Terms & Conditions";
+  static const and= "and";
+  static const privacyPolicy= "Privacy Policy";
+  static const enterOTPSendToYourMobileNumber= "Enter OTP send to your Mobile Number ";
+  static const passwordContainNumber= "Password must contain at least one number";
+  static const doNotReceiveTheOTP= "Don’t receive the OTP?";
+  static const resend= "Resend";
+  static const passwordContainSpecialCharacter= "Password must contain at least one special character";
+  static const enterNewPass= "Enter New Password";
+  static const confirmPassword= "Confirm Password";
+  static const pleaseEnterConfirmPassword = "Please enter confirm password";
+  static const confirmPasswordNotMatch = "Confirm password does not match the original password.";
+
+  static const resetPass = "Reset Password";
+  static const done = "Done";
+
+
+  static const next = "Next";
+  static const languagePath = "assets/translations";
+
+  // 🌐 Language Codes
+  static const englishCode = "en";
+  static const hindiCode = "hi";
+  static const gujaratiCode = "gu";
+  static const marathiCode = "mr";
+  static const tamilCode = "ta";
+  static const teluguCode = "te";
+  static const malayalamCode = "ml";
+  static const bengaliCode = "bn";
+  static const kannadaCode = "kn";
+  static const assameseCode = "as";
+
+  // 🌍 Language Names (optional)
+  static const englishName = "English";
+  static const hindiName = "हिन्दी";
+  static const gujaratiName = "ગુજરાતી";
+  static const marathiName = "मराठी";
+  static const tamilName = "தமிழ்";
+  static const teluguName = "తెలుగు";
+  static const malayalamName = "മലയാളം";
+  static const bengaliName = "বাংলা";
+  static const kannadaName = "ಕನ್ನಡ";
+  static const assameseName = "অসমীয়া";
+
+  static const languageList = [
+    {"code": englishCode, "name": "English"},
+    {"code": gujaratiCode, "name": "ગુજરાતી"},
+    {"code": hindiCode, "name": "हिन्दी"},
+    {"code": marathiCode, "name": "मराठी"},
+    {"code": teluguCode, "name": "తెలుగు"},
+    {"code": tamilCode, "name": "தமிழ்"},
+    {"code": malayalamCode, "name": "മലയാളം"},
+    {"code": assameseCode, "name": "অসমীয়া"},
+    {"code": bengaliCode, "name": "বাংলা"},
+    {"code": kannadaCode, "name": "ಕನ್ನಡ"},
+  ];
+
+
+}
