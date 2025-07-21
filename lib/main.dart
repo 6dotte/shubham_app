@@ -60,9 +60,13 @@ class ShubhamApp extends StatelessWidget {
     Widget initialScreen;
   if (!isIntroCompleted) {
       initialScreen = const SelectLanguage(); // second intro
-    } else {
-      initialScreen =  SignIn();
-    }
+    }else if (sharedPreferences.getString(Keys.token) == null) {
+    initialScreen = const SignIn();
+  } else if (sharedPreferences.getString(Keys.personalDetailDone) == null) {
+    initialScreen = const PersonalDetail();
+  } else {
+    initialScreen = const HomeNavigationScreen();
+  }
     print("✅ Selected Language -> ${context.watch<LanguageProvider>().currentLocale.languageCode}");
     return OverlaySupport(
       child: SafeArea(

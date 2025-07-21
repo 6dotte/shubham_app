@@ -8,6 +8,7 @@ class AppButton extends StatelessWidget {
   final Color? buttonColor;
   final Color? borderColor;
   final double? width;
+  final double? textSize;
   final Function() onPressed;
   final IconData? icon;
   const AppButton({
@@ -15,6 +16,7 @@ class AppButton extends StatelessWidget {
     required this.text,
     required this.onPressed,
     this.textColor,
+    this.textSize,
     this.width,
     this.buttonColor,
     this.borderColor,
@@ -48,7 +50,7 @@ class AppButton extends StatelessWidget {
               text,
               color: textColor ?? Colors.white,
               fontFamily: regular,
-              fontSize: 23,
+              fontSize: textSize??23,
             ),
             if (icon != null) ...[
               const SizedBox(width: 8), // spacing between text and icon

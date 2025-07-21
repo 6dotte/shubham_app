@@ -13,7 +13,6 @@ class Validator {
     }
   }
 
-
   /// password
   static String? validatePassword(String value) {
     String errorMsg = Strings.pleaseEnterPassword.tr();
@@ -38,6 +37,8 @@ class Validator {
 
     return errorMsg;
   }
+
+  /// confirm password
   static String? validateConfirmPassword(String value, String originalPassword) {
     if (value.isEmpty) {
       return Strings.pleaseEnterConfirmPassword.tr();
@@ -48,6 +49,30 @@ class Validator {
     }
 
     return null;
+  }
+
+  /// Name
+  static String? validateFullName(String? value, String errorMessage) {
+    if (value == null || value.trim().isEmpty) {
+      return errorMessage;
+    }
+
+    return null;
+  }
+
+  /// email
+  static String? validateEmail(String value) {
+    String pattern =
+        r'^(([^<>()[\]\\.,;:\s@\"]+(\.[^<>()[\]\\.,;:\s@\"]+)*)|(\".+\"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$';
+    RegExp regex = RegExp(pattern);
+
+    return value == ''
+        ? Strings.emailIsRequired.tr()
+        : !value.contains("\'")
+        ? regex.hasMatch(value.trim())
+        ? null
+        : Strings.emailValidationMes.tr()
+        : Strings.emailValidationMes.tr();
   }
 
 }

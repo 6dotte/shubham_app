@@ -113,7 +113,7 @@ class _ResetPasswordState extends State<ResetPassword> {
       cursorColor: Palette.accentColor,
       textInputAction: TextInputAction.done,
       isObscureText: isObscureTextNew,
-      hintText: Strings.password.tr(),
+      labelText: Strings.password.tr(),
       suffixIcon: GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTap: () {
@@ -143,7 +143,7 @@ class _ResetPasswordState extends State<ResetPassword> {
       cursorColor: Palette.accentColor,
       textInputAction: TextInputAction.done,
       isObscureText: isObscureTextConfirm,
-      hintText: Strings.confirmPassword.tr(),
+      labelText: Strings.confirmPassword.tr(),
       suffixIcon: GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTap: () {

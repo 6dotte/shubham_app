@@ -6,3 +6,8 @@ export 'auth/sign_up.dart';
 export 'auth/otp_verification.dart';
 export 'auth/forgot_password.dart';
 export 'auth/reset_password.dart';
+export 'auth/personal_detail.dart';
+export 'home/home_screen.dart';
+export 'home/category_view_all.dart';
+export 'home/category_all_product.dart';
+export 'home/product_detail.dart';

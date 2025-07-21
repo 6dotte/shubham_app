@@ -94,7 +94,9 @@ class _SignInState extends State<SignIn> {
                   text: Strings.login.tr(),
                   onPressed: () {
                     if (_formKey.currentState!.validate()) {
-                      print("Form is valid: Proceed to login");
+                      sharedPreferences.setString(Keys.token, "value");
+                      sharedPreferences.setString(Keys.personalDetailDone,"Done");
+                      navigationService.clearStackAndShow(Routes.homeScreen);
                     } else {
                       print("Form is invalid");
                     }
@@ -138,7 +140,7 @@ class _SignInState extends State<SignIn> {
       controller: mobileController,
       focusNode: mobileFN,
       textInputAction: TextInputAction.next,
-      hintText: Strings.mobileNumber.tr(),
+      labelText: Strings.mobileNumber.tr(),
       inputFormatters: [
         FilteringTextInputFormatter.digitsOnly,
         LengthLimitingTextInputFormatter(10),
@@ -160,7 +162,7 @@ class _SignInState extends State<SignIn> {
       cursorColor: Palette.accentColor,
       textInputAction: TextInputAction.done,
       isObscureText: isObscureText,
-      hintText: Strings.password.tr(),
+      labelText: Strings.password.tr(),
       suffixIcon: GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTap: () {

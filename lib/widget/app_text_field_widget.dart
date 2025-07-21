@@ -9,9 +9,12 @@ class AppTextFieldWidget extends StatefulWidget {
   final Color? cursorColor;
   final TextInputAction? textInputAction;
   final bool? isObscureText;
+  final bool? autofocus;
   final EdgeInsets? contentPadding;
   final String? hintText;
+  final String? labelText;
   final TextStyle? hintStyle;
+  final TextStyle? labelStyle;
   final Widget? prefixIcon;
   final Widget? suffixIcon;
   final Function(String)? onTextChanged;
@@ -23,12 +26,15 @@ class AppTextFieldWidget extends StatefulWidget {
     super.key,
     required this.controller,
     this.focusNode,
+    this.autofocus,
     this.style,
     this.cursorColor,
     this.textInputAction,
     this.isObscureText,
     this.contentPadding,
     this.hintText,
+    this.labelStyle,
+    this.labelText,
     this.hintStyle,
     this.prefixIcon,
     this.suffixIcon,
@@ -48,6 +54,7 @@ class _AppTextFieldWidgetState extends State<AppTextFieldWidget> {
     return TextFormField(
       controller: widget.controller,
       focusNode: widget.focusNode,
+      autofocus: widget.autofocus ?? false,
       style: widget.style ??
           Styles.textStyle(
               color: Colors.black, fontSize: 15, fontFamily: regular),
@@ -61,8 +68,14 @@ class _AppTextFieldWidgetState extends State<AppTextFieldWidget> {
       autovalidateMode: AutovalidateMode.onUserInteraction,
       decoration: InputDecoration(
         contentPadding: widget.contentPadding ?? const EdgeInsets.all(12),
-        labelText: widget.hintText,
-        labelStyle: widget.hintStyle ??
+        hintText: widget.hintText,
+        hintStyle:  widget.hintStyle ??
+            Styles.textStyle(
+                color: Colors.black.withOpacity(.53),
+                fontSize: 15.0,
+                fontFamily: regular),
+        labelText: widget.labelText,
+        labelStyle: widget.labelStyle ??
             Styles.textStyle(
                 color: Colors.black.withOpacity(.53),
                 fontSize: 15.0,

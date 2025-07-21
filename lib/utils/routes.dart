@@ -10,6 +10,10 @@ class Routes {
   static const otpVerification = 'otpVerification';
   static const forgotPassword = 'forgotPassword';
   static const resetPassword = 'resetPassword';
+  static const personalDetail = 'personalDetail';
+  static const categoryViewAll = 'categoryViewAll';
+  static const categoryAllProduct = 'categoryAllProduct';
+  static const productDetail = 'productDetail';
 }
 
 class AppRouter {
@@ -42,6 +46,18 @@ class AppRouter {
         break;
       case Routes.introPage:
         screen = const IntroPage();
+        break;
+      case Routes.personalDetail:
+        screen = const PersonalDetail();
+        break;
+      case Routes.categoryViewAll:
+        screen = const CategoryViewAll();
+        break;
+      case Routes.categoryAllProduct:
+        screen = const CategoryAllProduct();
+        break;
+      case Routes.productDetail:
+        screen = const ProductDetail();
         break;
       case Routes.homeScreen:
         if (settings.arguments != null) {

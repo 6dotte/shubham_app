@@ -28,13 +28,31 @@ class Strings{
   static const confirmPassword= "Confirm Password";
   static const pleaseEnterConfirmPassword = "Please enter confirm password";
   static const confirmPasswordNotMatch = "Confirm password does not match the original password.";
-
   static const resetPass = "Reset Password";
   static const done = "Done";
-
-
   static const next = "Next";
   static const languagePath = "assets/translations";
+  static const fullName = "Full Name";
+  static const personalDetail = "Personal Detail";
+  static const fullNameIsRequire = "Please enter full name";
+  static const addressIsRequire = "Please enter current address";
+  static const currentAddress = "Current Address";
+  static const somethingWentWrongMsg = "Something went wrong, please try again later!";
+  static const emailValidationMes = "The email address is invalid.";
+  static const emailIsRequired ='Please enter email address';
+  static const emailAddress ='Email Address';
+  static const home ='Home';
+  static const news ='News';
+  static const searchHere ='search here...';
+  static const category ='Category';
+  static const products ='Products';
+  static const viewAll ='View All';
+  static const addToCart='Add to cart';
+  static const categories='Categories';
+  static const quantity='Quantity';
+
+  static const sendInquiry='Send Inquiry';
+
 
   // 🌐 Language Codes
   static const englishCode = "en";
@@ -72,6 +90,9 @@ class Strings{
     {"code": bengaliCode, "name": "বাংলা"},
     {"code": kannadaCode, "name": "ಕನ್ನಡ"},
   ];
+
+
+
 
 
 }

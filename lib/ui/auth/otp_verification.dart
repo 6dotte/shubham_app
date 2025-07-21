@@ -118,6 +118,8 @@ class _OtpVerificationState extends State<OtpVerification> {
                 onPressed: () {
                   if (widget.isForm == Strings.signUp.tr()) {
                     //getting from sign up Todo: navigate to home screen
+                    navigationService.navigateTo(Routes.personalDetail);
+
                   } else {
                     //getting from forgot password Todo: navigate to reset password screen
                     navigationService.replaceWith(Routes.resetPassword);

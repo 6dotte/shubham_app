@@ -113,7 +113,7 @@ class _SignUpState extends State<SignUp> {
       controller: mobileController,
       focusNode: mobileFN,
       textInputAction: TextInputAction.next,
-      hintText: Strings.mobileNumber.tr(),
+      labelText: Strings.mobileNumber.tr(),
       inputFormatters: [
         FilteringTextInputFormatter.digitsOnly,
         LengthLimitingTextInputFormatter(10),
@@ -135,7 +135,7 @@ class _SignUpState extends State<SignUp> {
       cursorColor: Palette.accentColor,
       textInputAction: TextInputAction.done,
       isObscureText: isObscureText,
-      hintText: Strings.password.tr(),
+      labelText: Strings.password.tr(),
       suffixIcon: GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTap: () {

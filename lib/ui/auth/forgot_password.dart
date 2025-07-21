@@ -106,7 +106,7 @@ class _ForgotPasswordState extends State<ForgotPassword> {
       controller: mobileController,
       focusNode: mobileFN,
       textInputAction: TextInputAction.done,
-      hintText: Strings.mobileNumber.tr(),
+      labelText: Strings.mobileNumber.tr(),
       inputFormatters: [
         FilteringTextInputFormatter.digitsOnly,
         LengthLimitingTextInputFormatter(10),
