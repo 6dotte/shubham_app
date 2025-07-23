@@ -32,30 +32,41 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
         ),
         actions: [
-          Container(
-            margin: const EdgeInsets.only(right: 8),
-            // padding: EdgeInsets.symmetric(vertical: 2,horizontal: 3),
-            decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(20),
-                border: Border.all(color: Palette.appButtonColor)),
-            child: Row(
-              children: [
-                Image.asset(
-                  Assets.pngCoin,
-                  height: 23,
-                  width: 23,
-                ),
-                const Texts(
-                  "180 ",
-                  fontSize: 12,
-                )
-              ],
+          GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTap: () {
+              navigationService.navigateTo(Routes.totalCoin);
+            },
+            child: Container(
+              margin: const EdgeInsets.only(right: 8),
+              decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(20),
+                  border: Border.all(color: Palette.appButtonColor)),
+              child: Row(
+                children: [
+                  Image.asset(
+                    Assets.pngCoin,
+                    height: 23,
+                    width: 23,
+                  ),
+                  const Texts(
+                    "180 ",
+                    fontSize: 12,
+                  )
+                ],
+              ),
             ),
           ),
-          Image.asset(
-            Assets.pngPerson,
-            width: 27,
-            height: 27,
+          GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTap: () {
+              navigationService.navigateTo(Routes.settingScreen);
+            },
+            child: Image.asset(
+              Assets.pngPerson,
+              width: 27,
+              height: 27,
+            ),
           ),
           const Icon(
             Icons.notifications_sharp,
@@ -119,40 +130,46 @@ class _HomeScreenState extends State<HomeScreen> {
           scrollDirection: Axis.horizontal,
           shrinkWrap: true,
           itemBuilder: (context, index) {
-            return Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Container(
-                  height: 70,
-                  width: 70,
-                  padding: const EdgeInsets.all(3),
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    border: Border.all(
-                      color: Colors.green,
-                      width: 2,
+            return GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: () {
+                navigationService.navigateTo(Routes.categoryAllProduct);
+              },
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Container(
+                    height: 70,
+                    width: 70,
+                    padding: const EdgeInsets.all(3),
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      border: Border.all(
+                        color: Colors.green,
+                        width: 2,
+                      ),
+                    ),
+                    child: const CircleAvatar(
+                      radius: 40,
+                      backgroundImage: AssetImage(Assets.pngCategory),
                     ),
                   ),
-                  child: const CircleAvatar(
-                    radius: 40,
-                    backgroundImage: AssetImage(Assets.pngCategory),
-                  ),
-                ),
-                const SizedBox(height: 8),
-                const Expanded(
-                  child: SizedBox(
-                    width: 77,
-                    child: Texts(
-                      "NPK Fertilizers",
-                      fontSize: 12,
-                      overflow: TextOverflow.ellipsis,
-                      textAlign: TextAlign.center,
-                      maxLines: 2,
-                      height: 1.4,
+                  const SizedBox(height: 8),
+                  const Expanded(
+                    child: SizedBox(
+                      width: 77,
+                      child: Texts(
+                        "NPK Fertilizers",
+                        fontSize: 12,
+                        overflow: TextOverflow.ellipsis,
+                        textAlign: TextAlign.center,
+                        maxLines: 2,
+                        height: 1.4,
+                      ),
                     ),
                   ),
-                ),
-              ],
+                ],
+              ),
             );
           },
           separatorBuilder: (context, index) {

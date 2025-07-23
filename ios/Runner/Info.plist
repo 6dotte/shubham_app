@@ -32,6 +32,10 @@
         <string>This app requires access to your location to get your current address.</string>
         <key>NSLocationAlwaysUsageDescription</key>
         <string>This app uses your location to determine your position accurately.</string>
+        <key>io.flutter.embedded_views_preview</key>
+        <true/>
+        <key>NSCameraUsageDescription</key>
+        <string>This app needs camera access to scan QR codes</string>
 		<key>UISupportedInterfaceOrientations</key>
 		<array>
 			<string>UIInterfaceOrientationPortrait</string>

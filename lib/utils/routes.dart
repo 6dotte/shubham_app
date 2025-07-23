@@ -14,6 +14,11 @@ class Routes {
   static const categoryViewAll = 'categoryViewAll';
   static const categoryAllProduct = 'categoryAllProduct';
   static const productDetail = 'productDetail';
+  static const sendInquiry = 'sendInquiry';
+  static const totalCoin = 'totalCoin';
+  static const settingScreen = 'settingScreen';
+  static const editScreen = 'editScreen';
+  static const securityScreen = 'securityScreen';
 }
 
 class AppRouter {
@@ -58,6 +63,21 @@ class AppRouter {
         break;
       case Routes.productDetail:
         screen = const ProductDetail();
+        break;
+      case Routes.sendInquiry:
+        screen = const SendInquiry();
+        break;
+      case Routes.totalCoin:
+        screen = const TotalCoin();
+        break;
+      case Routes.settingScreen:
+        screen = const SettingScreen();
+        break;
+      case Routes.editScreen:
+        screen = const EditScreen();
+        break;
+      case Routes.securityScreen:
+        screen = const SecurityScreen();
         break;
       case Routes.homeScreen:
         if (settings.arguments != null) {

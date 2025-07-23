@@ -9,6 +9,8 @@ class Palette {
   static const parrotColor = Color(0xFF00FF00);
   static const lightGreen = Color(0xFFE8F9E8);
   static const oliveGreen = Color(0xFF0D4D33);
+  static const textGray = Color(0xFF757575);
+  static const boxGray = Color(0xFF484848);
 
   /// MERCH PRODUCT DETAILS SCREEN END
   static ThemeData appTheme = ThemeData(

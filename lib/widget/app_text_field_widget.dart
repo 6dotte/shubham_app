@@ -10,9 +10,11 @@ class AppTextFieldWidget extends StatefulWidget {
   final TextInputAction? textInputAction;
   final bool? isObscureText;
   final bool? autofocus;
+  final bool? readOnly;
   final EdgeInsets? contentPadding;
   final String? hintText;
   final String? labelText;
+  final int? maxLines;
   final TextStyle? hintStyle;
   final TextStyle? labelStyle;
   final Widget? prefixIcon;
@@ -33,7 +35,9 @@ class AppTextFieldWidget extends StatefulWidget {
     this.isObscureText,
     this.contentPadding,
     this.hintText,
+    this.readOnly,
     this.labelStyle,
+    this.maxLines,
     this.labelText,
     this.hintStyle,
     this.prefixIcon,
@@ -52,12 +56,14 @@ class _AppTextFieldWidgetState extends State<AppTextFieldWidget> {
   @override
   Widget build(BuildContext context) {
     return TextFormField(
+      readOnly: widget.readOnly?? false,
       controller: widget.controller,
       focusNode: widget.focusNode,
       autofocus: widget.autofocus ?? false,
+      maxLines:widget.maxLines ?? 1 ,
       style: widget.style ??
           Styles.textStyle(
-              color: Colors.black, fontSize: 15, fontFamily: regular),
+              color: widget.readOnly== true ? Colors.black26 :Colors.black, fontSize: 15, fontFamily: regular),
       cursorColor: widget.cursorColor ?? Palette.accentColor,
       textInputAction: widget.textInputAction ?? TextInputAction.next,
       inputFormatters: widget.inputFormatters,
@@ -67,6 +73,7 @@ class _AppTextFieldWidgetState extends State<AppTextFieldWidget> {
       onFieldSubmitted: widget.onFieldSubmitted,
       autovalidateMode: AutovalidateMode.onUserInteraction,
       decoration: InputDecoration(
+
         contentPadding: widget.contentPadding ?? const EdgeInsets.all(12),
         hintText: widget.hintText,
         hintStyle:  widget.hintStyle ??
@@ -77,7 +84,7 @@ class _AppTextFieldWidgetState extends State<AppTextFieldWidget> {
         labelText: widget.labelText,
         labelStyle: widget.labelStyle ??
             Styles.textStyle(
-                color: Colors.black.withOpacity(.53),
+                color: widget.readOnly== true ? Colors.black26 : Colors.black.withOpacity(.53),
                 fontSize: 15.0,
                 fontFamily: regular),
         prefixIcon: Padding(
@@ -91,19 +98,19 @@ class _AppTextFieldWidgetState extends State<AppTextFieldWidget> {
         ),
         suffixIconConstraints: const BoxConstraints(minHeight: 0, minWidth: 0),
         border: OutlineInputBorder(
-            borderSide: const BorderSide(color: Colors.black),
+            borderSide:  BorderSide(color: widget.readOnly== true ? Colors.black26 : Colors.black),
             borderRadius: BorderRadius.circular(13)),
         errorBorder: OutlineInputBorder(
             borderSide: const BorderSide(color: Colors.red),
             borderRadius: BorderRadius.circular(13)),
         focusedBorder: OutlineInputBorder(
-            borderSide: const BorderSide(color: Colors.black),
+            borderSide:  BorderSide(color: widget.readOnly== true ? Colors.black26 : Colors.black),
             borderRadius: BorderRadius.circular(13)),
         focusedErrorBorder: OutlineInputBorder(
             borderSide: const BorderSide(color: Colors.red),
             borderRadius: BorderRadius.circular(13)),
         enabledBorder: OutlineInputBorder(
-            borderSide: const BorderSide(color: Colors.black),
+            borderSide:  BorderSide(color: widget.readOnly== true ? Colors.black26 : Colors.black),
             borderRadius: BorderRadius.circular(13)),
         disabledBorder: OutlineInputBorder(
             borderSide: const BorderSide(color: Colors.white),

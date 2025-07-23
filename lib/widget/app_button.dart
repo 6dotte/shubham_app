@@ -29,7 +29,8 @@ class AppButton extends StatelessWidget {
       height: 50,
       width:width ?? double.infinity,
       decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(10),
+          borderRadius: BorderRadius.circular(18),
+        border:borderColor!= null ? Border.all(color: borderColor!): null,
       ),
       child: ElevatedButton(
         onPressed: onPressed,

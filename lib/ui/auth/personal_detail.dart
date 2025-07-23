@@ -46,67 +46,66 @@ class _PersonalDetailState extends State<PersonalDetail> {
   Widget build(BuildContext context) {
     return Scaffold(
         body: Form(
-          key: _formKey,
-          child: Container(
-            width: double.infinity,
-            decoration: const BoxDecoration(
-              image: DecorationImage(
-                image: AssetImage(Assets.pngLanguageBg),
-                fit: BoxFit.cover,
-              ),
-            ),
-            padding: EdgeInsets.all(appPadding),
-            child: Column(
-                        children: [
-                          Expanded(
-                            child: Column(
-            children: [
-              const SizedBox(height: 25),
-              Align(
-                alignment: Alignment.centerLeft,
-                child: Row(
-                  children: [
-                    GestureDetector(
-                        behavior: HitTestBehavior.opaque,
-                        onTap: () {
-                          navigationService.back();
-                        },
-                        child: Image.asset(Assets.pngBack)),
-                    const SizedBox(
-                      width: 12,
-                    ),
-                    Texts(
-                      Strings.personalDetail.tr(),
-                      fontSize: 25,
-                      fontFamily: semiBold,
-                    ),
-                  ],
-                ),
-              ),
-              const SizedBox(height: 30),
-              fullName(),
-              const SizedBox(height: 20),
-              email(),
-              const SizedBox(height: 20),
-              address(),
-            ],
-                            ),
-                          ),
-                          if (MediaQuery.of(context).viewInsets.bottom == 0)
-                            AppButton(
-            text: Strings.done.tr(),
-            onPressed: () {
-              if (_formKey.currentState!.validate()) {
-                /// navigate to home screen
-                navigationService.clearStackAndShow(Routes.homeScreen);
-              } else {
-              }
-            },
-                            ),
-                        ],
-            ),
+      key: _formKey,
+      child: Container(
+        width: double.infinity,
+        decoration: const BoxDecoration(
+          image: DecorationImage(
+            image: AssetImage(Assets.pngLanguageBg),
+            fit: BoxFit.cover,
           ),
-        ));
+        ),
+        padding: EdgeInsets.all(appPadding),
+        child: Column(
+          children: [
+            Expanded(
+              child: Column(
+                children: [
+                  const SizedBox(height: 25),
+                  Align(
+                    alignment: Alignment.centerLeft,
+                    child: Row(
+                      children: [
+                        GestureDetector(
+                            behavior: HitTestBehavior.opaque,
+                            onTap: () {
+                              navigationService.back();
+                            },
+                            child: Image.asset(Assets.pngBack)),
+                        const SizedBox(
+                          width: 12,
+                        ),
+                        Texts(
+                          Strings.personalDetail.tr(),
+                          fontSize: 25,
+                          fontFamily: semiBold,
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: 30),
+                  fullName(),
+                  const SizedBox(height: 20),
+                  email(),
+                  const SizedBox(height: 20),
+                  address(),
+                ],
+              ),
+            ),
+            if (MediaQuery.of(context).viewInsets.bottom == 0)
+              AppButton(
+                text: Strings.done.tr(),
+                onPressed: () {
+                  if (_formKey.currentState!.validate()) {
+                    /// navigate to home screen
+                    navigationService.clearStackAndShow(Routes.homeScreen);
+                  } else {}
+                },
+              ),
+          ],
+        ),
+      ),
+    ));
   }
 
   Widget fullName() {
@@ -155,9 +154,9 @@ class _PersonalDetailState extends State<PersonalDetail> {
         if (_formKey.currentState != null) {
           _formKey.currentState!.validate();
         }
-      },      validator: (value) =>
+      },
+      validator: (value) =>
           Validator.validateFullName(value, Strings.addressIsRequire),
-
       onFieldSubmitted: (value) {},
     );
   }

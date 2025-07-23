@@ -47,6 +47,8 @@ dependencies:
   flutter_svg: ^1.1.5
   geolocator: ^13.0.2
   flutter_rating_bar: ^4.0.1
+  qr_code_scanner: ^1.0.1
+  video_player: ^2.9.5
   flutter_localizations:
     sdk: flutter
 
@@ -112,7 +114,7 @@ flutter:
       fonts:
         - asset: assets/fonts/Poppins-Bold.ttf
           weight: 700
-    - family: poppins_medium
+    - family: poppins_semiBold
       fonts:
         - asset: assets/fonts/Poppins-SemiBold.ttf
           weight: 600
@@ -123,6 +125,22 @@ flutter:
     - family: poppins_regular
       fonts:
         - asset: assets/fonts/Poppins-Regular.ttf
+          weight: 400
+    - family: roboto_bold
+      fonts:
+        - asset: assets/fonts/Roboto-Bold.ttf
+          weight: 700
+    - family: roboto_semiBold
+      fonts:
+        - asset: assets/fonts/Roboto-SemiBold.ttf
+          weight: 600
+    - family: roboto_medium
+      fonts:
+        - asset: assets/fonts/Roboto-Medium.ttf
+          weight: 500
+    - family: roboto_regular
+      fonts:
+        - asset: assets/fonts/Roboto-Regular.ttf
           weight: 400
   #
   # For details regarding fonts from package dependencies,

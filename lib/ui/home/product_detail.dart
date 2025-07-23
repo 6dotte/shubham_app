@@ -189,16 +189,14 @@ We provide superior quality dust free granules, the quality of which is checked 
                                     Padding(
                                       padding: const EdgeInsets.symmetric(
                                           vertical: 12.0),
-                                      child: Text(
+                                      child: Texts(
                                         tabs[index],
-                                        style: TextStyle(
                                           fontSize: 16,
-                                          fontWeight: FontWeight.bold,
+                                          fontFamily: semiBold,
                                           color: isSelected
                                               ? Colors.green
                                               : Colors.black,
                                         ),
-                                      ),
                                     ),
                                     if (isSelected)
                                       Container(
@@ -217,9 +215,9 @@ We provide superior quality dust free granules, the quality of which is checked 
                         const SizedBox(height: 10),
 
                         /// Content
-                        Text(
+                        Texts(
                           selectedIndex == 0 ? description : review,
-                          style: const TextStyle(fontSize: 14, height: 1.5),
+                       fontSize: 14, height: 1.5,
                         )
                       ],
                     ),
@@ -231,7 +229,9 @@ We provide superior quality dust free granules, the quality of which is checked 
               padding: const EdgeInsets.all(20.0),
               child: AppButton(
                 text: Strings.sendInquiry.tr(),
-                onPressed: () {},
+                onPressed: () {
+                  navigationService.navigateTo(Routes.sendInquiry);
+                },
               ),
             ),
           ],

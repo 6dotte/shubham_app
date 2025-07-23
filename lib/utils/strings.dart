@@ -50,8 +50,51 @@ class Strings{
   static const addToCart='Add to cart';
   static const categories='Categories';
   static const quantity='Quantity';
-
   static const sendInquiry='Send Inquiry';
+  static const totalCoin='Total Coin';
+  static const product ='Product';
+  static const rewardPoints ="Reward Points";
+  static const referEarn ="Refer & Earn";
+  static const wallet ="Wallet";
+  static const name ="Name";
+  static const points ="Points";
+  static const coins ="Coins";
+  static const productIsRequired ='Please enter product';
+  static const quantityIsRequired ='Please enter quantity';
+  static const requirementHint ='Enter Buying Requirement Details';
+  static const requirementIsRequired ='Please enter buying requirement details';
+  static const requirementNote ='To get accurate quotes Please select name, order quantity, usage, special requests if any in your inquiry.';
+  static const yourTotalPoints ='Your Total Points';
+  static const yourTotalCoins='Your Total Coins';
+  static const setting='Setting';
+  static const yourInformation="Your Information";
+  static const editProfile="Edit Profile";
+  static const saveAddresses= "Saved Addresses";
+  static const yourOrders= "Your Orders";
+  static const aboutSupport= "About & Support";
+  static const helpSupport= "Help & Support";
+  static const notification= "Notification";
+  static const actions= "Actions";
+  static const security= "Security";
+  static const privacy= "Privacy";
+  static const logOut= "Log Out";
+  static const save= "Save";
+  static const cancel= "Cancel";
+  static const oldPassword= "Old Password";
+  static const newPassword= "New Password";
+  static const newPasswordIsRequired= "Please enter new password";
+  static const oldPasswordIsRequired= "Please enter old password";
+  static const newPasswordContainNumber= "New password must contain at least one number";
+  static const newPasswordContainSpecialCharacter= "New Password must contain at least one special character";
+  static const validationNewPassword = "New password must contain at least 8 characters.";
+  static const pleaseEnterNewPassword = "Please enter new password";
+
+  static const sandesh = "Sandesh";
+  static const vlogs = "Vlogs";
+  static const videos = "Videos";
+  static const bazaar = "Bazaar";
+  static const seeLess = "See less";
+  static const seeMore = "See more";
 
 
   // 🌐 Language Codes
