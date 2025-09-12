@@ -1,6 +1,8 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 import 'package:shubham_app/generated/assets.dart';
+import 'package:shubham_app/provider/provider.dart';
 import 'package:shubham_app/utils/global.dart';
 import 'package:shubham_app/utils/utils.dart';
 import 'package:shubham_app/widget/widget.dart';
@@ -14,6 +16,15 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   TextEditingController searchController = TextEditingController();
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      context.read<HomeProvider>().loadCategories();
+      context.read<HomeProvider>().refreshProducts();
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -96,6 +107,7 @@ class _HomeScreenState extends State<HomeScreen> {
     return AppTextFieldWidget(
       controller: searchController,
       hintText: Strings.searchHere.tr(),
+      onTextChanged: (v) => context.read<HomeProvider>().setSearch(v.trim()),
       prefixIcon: Padding(
         padding: const EdgeInsets.only(left: 8.0),
         child: Image.asset(
@@ -113,53 +125,87 @@ class _HomeScreenState extends State<HomeScreen> {
       children: [
         commonHeading(
           name: Strings.category.tr(),
-          onTap: () {
-            navigationService.navigateTo(Routes.categoryViewAll);
-          },
+          onTap: () => navigationService.navigateTo(Routes.categoryViewAll),
         ),
-        categoryList()
+        categoryList(),
       ],
     );
   }
 
   Widget categoryList() {
-    return Container(
-      margin: const EdgeInsets.only(top: 20),
-      height: 115,
-      child: ListView.separated(
-          scrollDirection: Axis.horizontal,
-          shrinkWrap: true,
-          itemBuilder: (context, index) {
-            return GestureDetector(
-              behavior: HitTestBehavior.opaque,
-              onTap: () {
-                navigationService.navigateTo(Routes.categoryAllProduct);
-              },
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Container(
-                    height: 70,
-                    width: 70,
-                    padding: const EdgeInsets.all(3),
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      border: Border.all(
-                        color: Colors.green,
-                        width: 2,
+    return Consumer<HomeProvider>(
+      builder: (_, data, __) {
+        if (data.loadingCategory) {
+          return const SizedBox(
+              height: 115, child: Center(child: CircularProgressIndicator()));
+        }
+        if (data.categoryError != null) {
+          return SizedBox(
+              height: 115,
+              child: Center(child: Texts(data.categoryError!, fontSize: 12)));
+        }
+        final list = data.categories;
+        if (list.isEmpty) {
+          return const SizedBox(
+              height: 115,
+              child: Center(child: Texts('No categories found', fontSize: 12)));
+        }
+        final item = list.take(4).toList();
+
+        return Container(
+          margin: const EdgeInsets.only(top: 20),
+          height: 115,
+          child: ListView.separated(
+            scrollDirection: Axis.horizontal,
+            itemCount: item.length,
+            separatorBuilder: (_, __) => const SizedBox(width: 18),
+            itemBuilder: (context, index) {
+              final c = list[index];
+              final title = (c.name ?? '').toString();
+              final imageUrl = (c.image ?? '').toString();
+              return GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                // onTap: () =>
+                //     navigationService.navigateTo(Routes.categoryAllProduct),
+                onTap: () async {
+                 var res = await navigationService.navigateTo(
+                    Routes.productViewAll,
+                    arguments: ProductViewAllArguments(
+                        categoryId: item[index].id!.toInt()),
+                  );
+                 if(res != null && res == true){
+                   context.read<HomeProvider>().clearCategoryFilter();
+                   context.read<HomeProvider>().refreshProducts();
+                 }
+                },
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Container(
+                      height: 70,
+                      width: 70,
+                      padding: const EdgeInsets.all(3),
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        border: Border.all(color: Colors.green, width: 2),
+                      ),
+                      child: ClipOval(
+                        child: imageUrl.isNotEmpty
+                            ? Image.network(
+                                imageUrl,
+                                fit: BoxFit.cover,
+                                errorBuilder: (_, __, ___) => const Image(
+                                    image: AssetImage(Assets.pngCategory)),
+                              )
+                            : const Image(
+                                image: AssetImage(Assets.pngCategory)),
                       ),
                     ),
-                    child: const CircleAvatar(
-                      radius: 40,
-                      backgroundImage: AssetImage(Assets.pngCategory),
-                    ),
-                  ),
-                  const SizedBox(height: 8),
-                  const Expanded(
-                    child: SizedBox(
+                    const SizedBox(height: 8),
+                    SizedBox(
                       width: 77,
                       child: Texts(
-                        "NPK Fertilizers",
+                        title.isEmpty ? '—' : title,
                         fontSize: 12,
                         overflow: TextOverflow.ellipsis,
                         textAlign: TextAlign.center,
@@ -167,53 +213,78 @@ class _HomeScreenState extends State<HomeScreen> {
                         height: 1.4,
                       ),
                     ),
-                  ),
-                ],
-              ),
-            );
-          },
-          separatorBuilder: (context, index) {
-            return const SizedBox(
-              width: 18,
-            );
-          },
-          itemCount: 4),
+                  ],
+                ),
+              );
+            },
+          ),
+        );
+      },
     );
   }
 
+// ───────── Products (dynamic) ─────────
   Widget products() {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
         commonHeading(
-          name: Strings.products.tr(),
-          onTap: () {},
-        ),
+            name: Strings.products.tr(),
+            onTap: () {
+              context.read<HomeProvider>().clearCategoryFilter();
+              navigationService.navigateTo(Routes.productViewAll);
+            }),
         const SizedBox(height: 20),
-        productList()
+        productList(),
       ],
     );
   }
 
   Widget productList() {
-    return GridView.builder(
-      shrinkWrap: true,
-      physics: const NeverScrollableScrollPhysics(),
-      itemCount: 4,
-      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-        crossAxisCount: 2,
-        crossAxisSpacing: 12,
-        mainAxisSpacing: 12,
-      ),
-      itemBuilder: (context, index) {
-        return productItem(onTap: () {
-          navigationService.navigateTo(Routes.productDetail);
-        },);
+    return Consumer<HomeProvider>(
+      builder: (_, product, __) {
+        if (product.productsLoading && product.products.isEmpty) {
+          return const Center(child: CircularProgressIndicator());
+        }
+        if (product.productsError != null && product.products.isEmpty) {
+          return Center(child: Texts(product.productsError!, fontSize: 12));
+        }
+        if (product.products.isEmpty) {
+          return const Center(child: Texts('No products found', fontSize: 12));
+        }
+
+        // 🔹 Show max 4 on Home
+        final items = product.products.take(4).toList();
+
+        return GridView.builder(
+          shrinkWrap: true,
+          physics: const NeverScrollableScrollPhysics(),
+          itemCount: items.length,
+          gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+            crossAxisCount: 2,
+            crossAxisSpacing: 12,
+            mainAxisSpacing: 12,
+          ),
+          itemBuilder: (context, index) {
+            return productItem(
+              onTap: () => navigationService.navigateTo(Routes.productDetail,
+                  arguments: ProductDetailArguments(product: items[index])),
+              title: items[index].name!,
+              imageUrl: items[index].image!,
+              priceText: '₹${items[index].price}',
+            );
+          },
+        );
       },
     );
   }
 
-  Widget productItem({required VoidCallback onTap}) {
+  Widget productItem({
+    required VoidCallback onTap,
+    required String title,
+    required String imageUrl,
+    required String priceText,
+  }) {
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
       onTap: onTap,
@@ -227,54 +298,56 @@ class _HomeScreenState extends State<HomeScreen> {
           borderRadius: BorderRadius.circular(16),
           boxShadow: const [
             BoxShadow(
-              color: Colors.black12,
-              blurRadius: 6,
-              offset: Offset(0, 3),
-            )
+                color: Colors.black12, blurRadius: 6, offset: Offset(0, 3)),
           ],
         ),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            const Texts(
-              "NPK Bio Fertilizer",
+            Texts(
+              title,
               textAlign: TextAlign.center,
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
-                fontSize: 12,
+              fontSize: 12,
               fontFamily: medium,
             ),
             const SizedBox(height: 10),
             Expanded(
-              child: Image.asset(
-                Assets.pngProduct,
-                fit: BoxFit.contain,
-              ),
+              child: imageUrl.isNotEmpty
+                  ? Image.network(
+                      imageUrl,
+                      fit: BoxFit.contain,
+                      errorBuilder: (_, __, ___) =>
+                          Image.asset(Assets.pngProduct, fit: BoxFit.contain),
+                    )
+                  : Image.asset(Assets.pngProduct, fit: BoxFit.contain),
             ),
             const SizedBox(height: 10),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
               children: [
-                const Texts(
-                  '₹221',
-                    fontSize: 12,
-                    fontFamily: semiBold,
-                ),
+                Texts(priceText, fontSize: 12, fontFamily: semiBold),
                 Container(
                   alignment: Alignment.center,
-                  padding: const EdgeInsets.symmetric(vertical: 5, horizontal: 5),
+                  padding:
+                      const EdgeInsets.symmetric(vertical: 5, horizontal: 5),
                   decoration: BoxDecoration(
                     color: Palette.appButtonColor,
                     borderRadius: BorderRadius.circular(15),
                   ),
-                  child:  Center(
-                    child: Texts(Strings.addToCart.tr(),
-                        fontFamily: medium, fontSize: 9, color: Colors.white),
+                  child: Center(
+                    child: Texts(
+                      Strings.addToCart.tr(),
+                      fontFamily: medium,
+                      fontSize: 9,
+                      color: Colors.white,
+                    ),
                   ),
                 ),
               ],
-            )
+            ),
           ],
         ),
       ),
@@ -303,7 +376,7 @@ class _HomeScreenState extends State<HomeScreen> {
             decoration: BoxDecoration(
                 color: Palette.lightGreen,
                 borderRadius: BorderRadius.circular(20)),
-            child:  Row(
+            child: Row(
               children: [
                 Texts(
                   Strings.viewAll.tr(),

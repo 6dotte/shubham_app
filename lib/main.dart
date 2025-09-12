@@ -9,6 +9,7 @@ import 'package:shubham_app/provider/provider.dart';
 import 'package:shubham_app/utils/utils.dart';
 import 'package:stacked_services/stacked_services.dart';
 
+import 'provider/news_provider/news_provider.dart';
 import 'ui/ui.dart';
 
 Future<void> main() async {
@@ -16,7 +17,7 @@ Future<void> main() async {
   await EasyLocalization.ensureInitialized();
   sharedPreferences = await SharedPreferences.getInstance();
   setupLocator();
-  runApp( EasyLocalization(
+  runApp(EasyLocalization(
     supportedLocales: const [
       Locale(Strings.englishCode),
       Locale(Strings.hindiCode),
@@ -29,45 +30,51 @@ Future<void> main() async {
       Locale(Strings.kannadaCode),
       Locale(Strings.assameseCode),
     ],
+    saveLocale: true,
     path: Strings.languagePath,
-    child: MultiProvider(
-        providers: [
-          ChangeNotifierProvider(create: (_) => LanguageProvider()..loadSavedLanguage()),
-        ],
-        child: ShubhamApp()),
+    child: MultiProvider(providers: [
+      ChangeNotifierProvider(
+          create: (_) => LanguageProvider()..loadSavedLanguage()),
+      ChangeNotifierProvider(create: (_) => AuthProvider()),
+      ChangeNotifierProvider(create: (_) => HomeProvider()),
+      ChangeNotifierProvider(create: (_) => NewsProvider()),
+      ChangeNotifierProvider(create: (_) => SettingProvider()),
+    ], child: ShubhamApp()),
   ));
 }
 
 class ShubhamApp extends StatelessWidget {
-   ShubhamApp({super.key});
+  ShubhamApp({super.key});
+
   final botToastBuilder = BotToastInit();
+
   Widget myBuilder(BuildContext context, Widget child) {
     screenWidth = MediaQuery.of(context).size.width;
     screenHeight = MediaQuery.of(context).size.height;
     return MediaQuery(
-      data: MediaQuery.of(context).copyWith(textScaler: const TextScaler.linear(1.0)),
+      data: MediaQuery.of(context)
+          .copyWith(textScaler: const TextScaler.linear(1.0)),
       child: ScrollConfiguration(
         behavior: const NoGlowingBehavior(),
         child: child,
       ),
     );
   }
+
   @override
   Widget build(BuildContext context) {
-    final locale = context.watch<LanguageProvider>().currentLocale;
-    context.setLocale(locale);
-    final isIntroCompleted = sharedPreferences.getBool(Keys.isIntroCompleted) ?? false;
+    final isIntroCompleted =
+        sharedPreferences.getBool(Keys.isIntroCompleted) ?? false;
     Widget initialScreen;
-  if (!isIntroCompleted) {
-      initialScreen = const SelectLanguage(); // second intro
-    }else if (sharedPreferences.getString(Keys.token) == null) {
-    initialScreen = const SignIn();
-  } else if (sharedPreferences.getString(Keys.personalDetailDone) == null) {
-    initialScreen = const PersonalDetail();
-  } else {
-    initialScreen = const HomeNavigationScreen();
-  }
-    print("✅ Selected Language -> ${context.watch<LanguageProvider>().currentLocale.languageCode}");
+    if (!isIntroCompleted) {
+      initialScreen = const SelectLanguage();
+    } else if (sharedPreferences.getString(Keys.token) == null) {
+      initialScreen = const SignIn();
+    } else {
+      initialScreen = const HomeNavigationScreen();
+    }
+    print(
+        "✅ Selected Language -> ${context.watch<LanguageProvider>().currentLocale.languageCode}");
     return OverlaySupport(
       child: SafeArea(
         child: MaterialApp(
@@ -85,11 +92,10 @@ class ShubhamApp extends StatelessWidget {
           },
           localizationsDelegates: context.localizationDelegates,
           supportedLocales: context.supportedLocales,
-          locale: locale,
+          locale: context.locale,
           onGenerateRoute: AppRouter.instance.onGenerateRoute,
         ),
       ),
     );
   }
 }
-

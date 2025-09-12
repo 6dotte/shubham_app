@@ -9,7 +9,7 @@ class AppButton extends StatelessWidget {
   final Color? borderColor;
   final double? width;
   final double? textSize;
-  final Function() onPressed;
+  final Function()? onPressed;
   final IconData? icon;
   const AppButton({
     super.key,

@@ -2,7 +2,9 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:provider/provider.dart';
 import 'package:shubham_app/generated/assets.dart';
+import 'package:shubham_app/provider/auth_provider/auth_provider.dart';
 import 'package:shubham_app/utils/utils.dart';
 import 'package:shubham_app/widget/widget.dart';
 
@@ -68,23 +70,23 @@ class _SignInState extends State<SignIn> {
                       const SizedBox(
                         height: 12,
                       ),
-                      passwordWidget(),
-                      const SizedBox(
-                        height: 12,
-                      ),
-                      GestureDetector(
-                        behavior: HitTestBehavior.opaque,
-                        onTap: () {
-                          navigationService.navigateTo(Routes.forgotPassword);
-                        },
-                        child: Align(
-                            alignment: Alignment.centerRight,
-                            child: Texts(
-                              Strings.forgetPassword.tr(),
-                              fontSize: 15,
-                              fontFamily: semiBold,
-                            )),
-                      ),
+                      // passwordWidget(),
+                      // const SizedBox(
+                      //   height: 12,
+                      // ),
+                      // GestureDetector(
+                      //   behavior: HitTestBehavior.opaque,
+                      //   onTap: () {
+                      //     navigationService.navigateTo(Routes.forgotPassword);
+                      //   },
+                      //   child: Align(
+                      //       alignment: Alignment.centerRight,
+                      //       child: Texts(
+                      //         Strings.forgetPassword.tr(),
+                      //         fontSize: 15,
+                      //         fontFamily: semiBold,
+                      //       )),
+                      // ),
                     ],
                   ),
                 ),
@@ -92,11 +94,17 @@ class _SignInState extends State<SignIn> {
               if (MediaQuery.of(context).viewInsets.bottom == 0)
                 AppButton(
                   text: Strings.login.tr(),
-                  onPressed: () {
+                  onPressed: () async {
                     if (_formKey.currentState!.validate()) {
-                      sharedPreferences.setString(Keys.token, "value");
-                      sharedPreferences.setString(Keys.personalDetailDone,"Done");
-                      navigationService.clearStackAndShow(Routes.homeScreen);
+                      final ok = await context
+                          .read<AuthProvider>()
+                          .sendOtp(mobileController.text);
+                      if (ok) {
+                        navigationService.navigateTo(
+                          Routes.otpVerification,
+                          arguments: OTPVerificationArguments(mobileNumber: mobileController.text),
+                        );
+                      }
                     } else {
                       print("Form is invalid");
                     }

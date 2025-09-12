@@ -1,15 +1,22 @@
+import 'dart:convert';
+import 'dart:io';
+
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:provider/provider.dart';
 import 'package:shubham_app/generated/assets.dart';
+import 'package:shubham_app/model/models.dart';
+import 'package:shubham_app/provider/auth_provider/auth_provider.dart';
 import 'package:shubham_app/widget/widget.dart';
 import '../../utils/utils.dart';
 import 'package:flutter/gestures.dart';
 
 class OtpVerification extends StatefulWidget {
-  final String isForm;
+  final SignUpData? user;
+  final String? mobileNumber;
 
-  const OtpVerification({super.key, required this.isForm});
+  const OtpVerification({super.key, this.user, this.mobileNumber});
 
   @override
   State<OtpVerification> createState() => _OtpVerificationState();
@@ -115,16 +122,7 @@ class _OtpVerificationState extends State<OtpVerification> {
             if (MediaQuery.of(context).viewInsets.bottom == 0)
               AppButton(
                 text: Strings.verify.tr(),
-                onPressed: () {
-                  if (widget.isForm == Strings.signUp.tr()) {
-                    //getting from sign up Todo: navigate to home screen
-                    navigationService.navigateTo(Routes.personalDetail);
-
-                  } else {
-                    //getting from forgot password Todo: navigate to reset password screen
-                    navigationService.replaceWith(Routes.resetPassword);
-                  }
-                },
+                onPressed: onVerifyPressed,
               ),
             if (MediaQuery.of(context).viewInsets.bottom == 0)
               const SizedBox(
@@ -140,8 +138,31 @@ class _OtpVerificationState extends State<OtpVerification> {
                     TextSpan(
                       text: " ${Strings.resend.tr()}",
                       recognizer: TapGestureRecognizer()
-                        ..onTap = () {
-                          /// call API of OTP
+                        ..onTap = () async {
+                          final mobile = widget.user?.mobileNo ?? "";
+                          if (mobile.isEmpty) {
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              SnackBar(
+                                  content:
+                                      Text(Strings.missingMobileNumber.tr())),
+                            );
+                            return;
+                          }
+                          final ok = await context
+                              .read<AuthProvider>()
+                              .sendOtp(mobile);
+                          final prov = context.read<AuthProvider>();
+                          if (ok) {
+                            final msg = prov.sendOtpResponse?.message ??
+                                Strings.otpSent.tr();
+                            ScaffoldMessenger.of(context)
+                                .showSnackBar(SnackBar(content: Text(msg)));
+                          } else {
+                            final err =
+                                prov.error ?? Strings.failedToResendOtp.tr();
+                            ScaffoldMessenger.of(context)
+                                .showSnackBar(SnackBar(content: Text(err)));
+                          }
                         },
                       style: const TextStyle(
                         color: Palette.appButtonColor,
@@ -193,5 +214,62 @@ class _OtpVerificationState extends State<OtpVerification> {
         },
       ),
     );
+  }
+
+  String get _enteredOtp => _controllers.map((c) => c.text).join();
+
+  Future<void> onVerifyPressed() async {
+    final otp = _enteredOtp;
+    if (otp.length != 4) {
+      showSnackBar(Strings.pleaseEnterThe4DigitOTP.tr());
+      return;
+    }      final auth = context.read<AuthProvider>();
+
+    if (widget.user != null) {
+      final mobile = widget.user?.mobileNo ?? "";
+      if (mobile.isEmpty) {
+        showSnackBar(Strings.missingMobileNumber.tr());
+        return;
+      }
+
+      Map<String, dynamic> map = {
+        "mobile_no": mobile,
+        "otp": otp,
+      };
+      showLoader(context);
+      final ok = await auth.verifyOtp(map: map);
+      if (ok) {
+        String deviceId = await getDeviceId();
+        final ok = await auth.signIn({
+          "mobile_no": mobile,
+          "otp": otp,
+          "device_id": deviceId,
+          "device_type": Platform.isAndroid ? "android" : "ios",
+          "fcm_token": "fcm"
+        });
+        hideLoader(context);
+        if (ok) {
+          navigationService.clearStackAndShow(Routes.homeScreen);
+        }
+      } else {
+        final err = auth.error ?? Strings.otpVerificationFailed.tr();
+        showSnackBar(err);
+        hideLoader(context);
+      }
+    } else {
+      final mobile = widget.mobileNumber ?? "";
+      String deviceId = await getDeviceId();
+      final ok = await auth.signIn({
+        "mobile_no": mobile,
+        "otp": otp,
+        "device_id": deviceId,
+        "device_type": Platform.isAndroid ? "android" : "ios",
+        "fcm_token": "fcm"
+      });
+      hideLoader(context);
+      if (ok) {
+        navigationService.clearStackAndShow(Routes.homeScreen);
+      }
+    }
   }
 }

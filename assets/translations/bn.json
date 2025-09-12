@@ -89,7 +89,25 @@
   "Bazaar": "বাজার",
   "See less": "কম দেখুন",
   "See more": "আরও দেখুন",
-
+  "Product description": "পণ্যের বিবরণ",
+  "Review": "রিভিউ",
+  "Language": "ভাষা",
+  "Total Coin": "মোট কয়েন",
+  "City": "শহর",
+  "State": "রাজ্য",
+  "PIN Code": "পিন কোড",
+  "Please enter city": "দয়া করে শহরের নাম লিখুন",
+  "Please enter state": "দয়া করে রাজ্যের নাম লিখুন",
+  "Please enter PIN code": "দয়া করে পিন কোড লিখুন",
+  "PIN code must be exactly 6 digits": "পিন কোড অবশ্যই ৬ সংখ্যার হতে হবে",
+  "Missing mobile number": "মোবাইল নম্বর নেই",
+  "OTP sent": "OTP পাঠানো হয়েছে",
+  "Failed to resend OTP": "OTP পুনরায় পাঠাতে ব্যর্থ",
+  "Please enter the 4-digit OTP": "দয়া করে ৪ সংখ্যার OTP লিখুন",
+  "OTP verification failed": "OTP যাচাই ব্যর্থ হয়েছে",
+  "No internet connection": "ইন্টারনেট সংযোগ নেই",
+  "Registration failed": "নিবন্ধন ব্যর্থ হয়েছে",
+  "No response from server": "সার্ভার থেকে কোন প্রতিক্রিয়া নেই",
 
   "Next": "পরবর্তী"
 }

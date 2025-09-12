@@ -1,13 +1,16 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_html/flutter_html.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 import 'package:shubham_app/generated/assets.dart';
+import 'package:shubham_app/model/models.dart';
 import 'package:shubham_app/utils/utils.dart';
-import 'package:shubham_app/widget/text_widget.dart';
 import 'package:shubham_app/widget/widget.dart';
 
 class ProductDetail extends StatefulWidget {
-  const ProductDetail({super.key});
+  final Records product;
+
+  const ProductDetail({super.key, required this.product});
 
   @override
   State<ProductDetail> createState() => _ProductDetailState();
@@ -17,15 +20,8 @@ class _ProductDetailState extends State<ProductDetail> {
   int quantity = 1;
   int selectedIndex = 0;
 
-  final List<String> tabs = ["Product description", "Review"];
+  final List<String> tabs = [Strings.productDes.tr(), Strings.review.tr()];
 
-  final String description = '''
-Roasted Bentonite are used as a carrier formulation of Bio-fertilizers, Plants Growth Promoter etc. These granules are mostly used in fertilizers and Agriculture industries
-Bentonite Granules are roasted at specific temperature in Furnace to increase it properties for better absorption of technicals and slowly release in soil for utilizing by roots it is highly absorbent and during formulation it does not stick to the wall of granulator.
-Bentonite Granules can be easily mix with seed before sowing. It has properties of hardness and high absorbent capacity. It has natural properties to absorb and release active ingredients slowly to grow the plant faster and better. It is an Ecofriendly product.
-We prepare these granules in various mesh sizes.
-We provide superior quality dust free granules, the quality of which is checked in our in-house laboratory.
-''';
   final String review =
       "⭐️⭐️⭐️⭐️ - Very effective product!\n⭐️⭐️⭐️ - Satisfied with results.\n⭐️⭐️⭐️⭐️⭐️ - Highly recommended!";
 
@@ -45,6 +41,8 @@ We provide superior quality dust free granules, the quality of which is checked 
 
   @override
   Widget build(BuildContext context) {
+    final detailsHtml = _fixHtml(widget.product.productDetails);
+
     return Scaffold(
       body: Container(
         child: Column(
@@ -56,7 +54,7 @@ We provide superior quality dust free granules, the quality of which is checked 
                   height: 330,
                   width: screenWidth,
                   decoration: BoxDecoration(
-                      color: Colors.grey,
+                      color: Colors.white,
                       boxShadow: [
                         BoxShadow(
                             color: Colors.black.withOpacity(.12),
@@ -66,7 +64,7 @@ We provide superior quality dust free granules, the quality of which is checked 
                       borderRadius: const BorderRadius.only(
                           bottomLeft: Radius.circular(30),
                           bottomRight: Radius.circular(30))),
-                  child: Image.asset(Assets.pngProduct),
+                  child: Image.network(widget.product.image!),
                 ),
                 Positioned(
                   top: 30,
@@ -78,7 +76,6 @@ We provide superior quality dust free granules, the quality of which is checked 
                       },
                       child: Image.asset(
                         Assets.pngBack,
-                        color: Colors.white,
                       )),
                 ),
               ],
@@ -89,8 +86,8 @@ We provide superior quality dust free granules, the quality of which is checked 
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Texts(
-                      "Ammonium Sulphate",
+                    Texts(
+                      widget.product.name ?? "",
                       fontSize: 30,
                       fontFamily: semiBold,
                     ),
@@ -99,8 +96,8 @@ We provide superior quality dust free granules, the quality of which is checked 
                       crossAxisAlignment: CrossAxisAlignment.center,
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        const Texts(
-                          "₹480",
+                        Texts(
+                          "₹${widget.product.price}",
                           fontSize: 20,
                           fontFamily: semiBold,
                           color: Palette.oliveGreen,
@@ -191,12 +188,12 @@ We provide superior quality dust free granules, the quality of which is checked 
                                           vertical: 12.0),
                                       child: Texts(
                                         tabs[index],
-                                          fontSize: 16,
-                                          fontFamily: semiBold,
-                                          color: isSelected
-                                              ? Colors.green
-                                              : Colors.black,
-                                        ),
+                                        fontSize: 16,
+                                        fontFamily: semiBold,
+                                        color: isSelected
+                                            ? Colors.green
+                                            : Colors.black,
+                                      ),
                                     ),
                                     if (isSelected)
                                       Container(
@@ -215,10 +212,26 @@ We provide superior quality dust free granules, the quality of which is checked 
                         const SizedBox(height: 10),
 
                         /// Content
-                        Texts(
-                          selectedIndex == 0 ? description : review,
-                       fontSize: 14, height: 1.5,
-                        )
+                        selectedIndex == 0
+                            ? Html(
+                                data: (detailsHtml.isEmpty
+                                    ? '<p>—</p>'
+                                    : detailsHtml),
+                                style: {
+                                  'body': Style(
+                                    fontSize: FontSize(14),
+                                    lineHeight: LineHeight.number(1.5),
+                                  ),
+                                  'h4': Style(
+                                    fontWeight: FontWeight.w600,
+                                    fontSize: FontSize(16),
+                                    margin: Margins.only(top: 12, bottom: 6),
+                                  ),
+                                  'strong': Style(fontWeight: FontWeight.w600),
+                                  'p': Style(margin: Margins.only(bottom: 8)),
+                                },
+                              )
+                            : Texts(review, fontSize: 14, height: 1.5),
                       ],
                     ),
                   ],
@@ -230,7 +243,9 @@ We provide superior quality dust free granules, the quality of which is checked 
               child: AppButton(
                 text: Strings.sendInquiry.tr(),
                 onPressed: () {
-                  navigationService.navigateTo(Routes.sendInquiry);
+                  navigationService.navigateTo(Routes.sendInquiry,
+                      arguments: SendInquiryArguments(
+                          productId: widget.product.id!.toInt()));
                 },
               ),
             ),
@@ -238,5 +253,14 @@ We provide superior quality dust free granules, the quality of which is checked 
         ),
       ),
     );
+  }
+
+  String _fixHtml(String? raw) {
+    if (raw == null) return '';
+    return raw
+        .replaceAll(r'\\n', '\n') // turn escaped newlines into real \n
+        .replaceAll('\r\n', '\n')
+        .replaceAll('\n', '<br/>') // show line breaks in HTML
+        .trim();
   }
 }

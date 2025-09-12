@@ -23,3 +23,5 @@ export 'news/vlog_screen.dart';
 export 'news/video/video_player_screen.dart';
 export 'news/video/videos_screen.dart';
 export 'news/bazaar_screen.dart';
+export 'setting/language_screen.dart';
+export 'home/product_view_all.dart';

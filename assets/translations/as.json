@@ -88,6 +88,26 @@
   "Bazaar": "বজাৰ",
   "See less": "কম চাওক",
   "See more": "অধিক চাওক",
+  "Product description": "উৎপাদনৰ বিৱৰণ",
+  "Review": "সমীক্ষা",
+  "Language": "ভাষা",
+  "Total Coin": "মুঠ কয়েন",
+  "City": "চহৰ",
+  "State": "ৰাজ্য",
+  "PIN Code": "পিন ক'ড",
+  "Please enter city": "অনুগ্ৰহ কৰি চহৰৰ নাম লিখক",
+  "Please enter state": "অনুগ্ৰহ কৰি ৰাজ্যৰ নাম লিখক",
+  "Please enter PIN code": "অনুগ্ৰহ কৰি পিন ক'ড লিখক",
+  "PIN code must be exactly 6 digits": "পিন ক'ড ঠিক ৬ সংখ্যাৰ হ'ব লাগিব",
+  "Missing mobile number": "মোবাইল নম্বৰ নাই",
+  "OTP sent": "OTP পঠিওৱা হৈছে",
+  "Failed to resend OTP": "OTP পুনৰ পঠিওৱাত বিফল",
+  "Please enter the 4-digit OTP": "অনুগ্ৰহ কৰি ৪ সংখ্যাৰ OTP লিখক",
+  "OTP verification failed": "OTP যাচাই বিফল হ’ল",
+  "No internet connection": "ইণ্টাৰনেট সংযোগ নাই",
+  "Registration failed": "পঞ্জীয়ন বিফল",
+  "No response from server": "চাৰ্ভাৰৰ পৰা কোনো প্ৰতিক্ৰিয়া নাই",
+
 
   "Next": "পৰৱৰ্তী"
 }

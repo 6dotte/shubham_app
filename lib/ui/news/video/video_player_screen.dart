@@ -50,19 +50,50 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
           },
           child: Padding(
             padding: EdgeInsets.only(left: appPadding, top: 8.0, bottom: 8.0),
-            child: Image.asset(
-              Assets.pngBack,
-            ),
+            child: Image.asset(Assets.pngBack),
           ),
         ),
-      ),      body: Center(
+      ),
+      body: Center(
         child: _controller.value.isInitialized
-            ? AspectRatio(
-          aspectRatio: _controller.value.aspectRatio,
-          child: VideoPlayer(_controller),
+            ? Stack(
+          alignment: Alignment.bottomCenter,
+          children: [
+            AspectRatio(
+              aspectRatio: _controller.value.aspectRatio,
+              child: VideoPlayer(_controller),
+            ),
+            VideoProgressIndicator(
+              _controller,
+              allowScrubbing: true,
+              colors: const VideoProgressColors(
+                playedColor: Colors.red,
+                backgroundColor: Colors.grey,
+                bufferedColor: Colors.white70,
+              ),
+            ),
+            Positioned(
+              bottom: 20,
+              child: IconButton(
+                icon: Icon(
+                  _controller.value.isPlaying ? Icons.pause : Icons.play_arrow,
+                  color: Colors.white,
+                  size: 36,
+                ),
+                onPressed: () {
+                  setState(() {
+                    _controller.value.isPlaying
+                        ? _controller.pause()
+                        : _controller.play();
+                  });
+                },
+              ),
+            ),
+          ],
         )
             : const CircularProgressIndicator(),
       ),
     );
   }
+
 }

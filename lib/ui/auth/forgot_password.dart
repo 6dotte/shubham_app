@@ -86,9 +86,9 @@ class _ForgotPasswordState extends State<ForgotPassword> {
                   text: Strings.otpVerification.tr(),
                   onPressed: () {
                     if (_formKey.currentState!.validate()) {
-                      navigationService.navigateTo(Routes.otpVerification,
-                          arguments: OTPVerificationArguments(
-                              isForm: Strings.forgetPassword.tr()));
+                      // navigationService.navigateTo(Routes.otpVerification,
+                      //     arguments: OTPVerificationArguments(
+                      //         isForm: Strings.forgetPassword.tr()));
                     } else {
                       print("Form is invalid");
                     }

@@ -19,6 +19,7 @@ class AppTextFieldWidget extends StatefulWidget {
   final TextStyle? labelStyle;
   final Widget? prefixIcon;
   final Widget? suffixIcon;
+  final TextInputType? keyboardType;
   final Function(String)? onTextChanged;
   final FormFieldValidator<String>? validator;
   final ValueChanged<String>? onFieldSubmitted;
@@ -44,6 +45,7 @@ class AppTextFieldWidget extends StatefulWidget {
     this.suffixIcon,
     this.onTextChanged,
     this.validator,
+    this.keyboardType,
     this.onFieldSubmitted,this.inputFormatters,
 
   });
@@ -61,6 +63,7 @@ class _AppTextFieldWidgetState extends State<AppTextFieldWidget> {
       focusNode: widget.focusNode,
       autofocus: widget.autofocus ?? false,
       maxLines:widget.maxLines ?? 1 ,
+        keyboardType:widget.keyboardType,
       style: widget.style ??
           Styles.textStyle(
               color: widget.readOnly== true ? Colors.black26 :Colors.black, fontSize: 15, fontFamily: regular),

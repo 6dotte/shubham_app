@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:shubham_app/model/models.dart';
 import 'package:shubham_app/ui/ui.dart';
 
 class Routes {
@@ -19,6 +20,8 @@ class Routes {
   static const settingScreen = 'settingScreen';
   static const editScreen = 'editScreen';
   static const securityScreen = 'securityScreen';
+  static const languageScreen = 'languageScreen';
+  static const productViewAll = 'productViewAll';
 }
 
 class AppRouter {
@@ -62,10 +65,12 @@ class AppRouter {
         screen = const CategoryAllProduct();
         break;
       case Routes.productDetail:
-        screen = const ProductDetail();
+        final args = settings.arguments as ProductDetailArguments;
+        screen = _productDetail(args);
         break;
       case Routes.sendInquiry:
-        screen = const SendInquiry();
+        final args = settings.arguments as SendInquiryArguments;
+        screen = _sendInquiry(args);
         break;
       case Routes.totalCoin:
         screen = const TotalCoin();
@@ -78,6 +83,13 @@ class AppRouter {
         break;
       case Routes.securityScreen:
         screen = const SecurityScreen();
+        break;
+      case Routes.languageScreen:
+        screen =  const LanguageScreen();
+        break;
+      case Routes.productViewAll:
+        final args = settings.arguments as ProductViewAllArguments?;
+        screen = _productViewAll(args);
         break;
       case Routes.homeScreen:
         if (settings.arguments != null) {
@@ -103,11 +115,45 @@ class AppRouter {
       page: args.page,
     );
   }
-  Widget _optVerificationScreen(OTPVerificationArguments args) {
-    return OtpVerification(
-      isForm: args.isForm,
+  Widget _productViewAll(ProductViewAllArguments? args) {
+    return ProductViewAll(
+      categoryId: args?.categoryId,
     );
   }
+  Widget _sendInquiry(SendInquiryArguments args) {
+    return SendInquiry(
+      productId: args.productId,
+    );
+  }
+  Widget _productDetail(ProductDetailArguments args) {
+    return ProductDetail(
+      product: args.product,
+    );
+  }
+  Widget _optVerificationScreen(OTPVerificationArguments args) {
+    return OtpVerification(
+      user: args.user,
+      mobileNumber: args.mobileNumber,
+    );
+  }
+}
+
+class SendInquiryArguments {
+  final int productId;
+
+  SendInquiryArguments({required this.productId});
+}
+
+class ProductDetailArguments {
+  final Records product;
+
+  ProductDetailArguments({required this.product});
+}
+
+class ProductViewAllArguments {
+  final int? categoryId;
+
+  ProductViewAllArguments({this.categoryId});
 }
 
 class HomeScreenArguments {
@@ -117,7 +163,8 @@ class HomeScreenArguments {
 }
 
 class OTPVerificationArguments {
-  final String isForm;
+  final SignUpData? user;
+  final String? mobileNumber;
 
-  OTPVerificationArguments({required this.isForm});
+  OTPVerificationArguments({this.user,this.mobileNumber});
 }

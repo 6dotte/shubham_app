@@ -1,14 +1,16 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:provider/provider.dart';
 import 'package:shubham_app/generated/assets.dart';
-import 'package:shubham_app/widget/text_widget.dart';
+import 'package:shubham_app/provider/provider.dart';
 import 'package:shubham_app/widget/widget.dart';
 
 import '../../utils/utils.dart';
 
 class SendInquiry extends StatefulWidget {
-  const SendInquiry({super.key});
+  final int productId;
+  const SendInquiry({super.key,required this.productId});
 
   @override
   State<SendInquiry> createState() => _SendInquiryState();
@@ -29,6 +31,12 @@ class _SendInquiryState extends State<SendInquiry> {
   FocusNode productFN = FocusNode();
   FocusNode quantityFN = FocusNode();
   FocusNode requirementFN = FocusNode();
+
+  @override
+  void initState() {
+    productController.text = widget.productId.toString();
+    super.initState();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -88,15 +96,37 @@ class _SendInquiryState extends State<SendInquiry> {
                 ),
               ),
               if (MediaQuery.of(context).viewInsets.bottom == 0)
-                AppButton(
-                  text: Strings.done.tr(),
-                  onPressed: () {
-                    if (_formKey.currentState!.validate()) {
-                      /// navigate to home screen
-                      navigationService.clearStackAndShow(Routes.homeScreen);
-                    } else {}
+              // inside SendInquiry.build()
+                Consumer<HomeProvider>(
+                  builder: (context, home, _) {
+                    return AppButton(
+                      text:Strings.done.tr(),
+                      onPressed: home.inquirySending
+                          ? null
+                          : () async {
+                        if (!_formKey.currentState!.validate()) return;
+
+                        final ok = await context.read<HomeProvider>().sendInquiry(
+                          customerName: nameController.text.trim(),
+                          customerEmail: emailController.text.trim(),
+                          customerMobile: mobileController.text.trim(),
+                          productId: int.tryParse(productController.text) ?? widget.productId,
+                          quantity: int.tryParse(quantityController.text.trim()) ?? 0,
+                          description: requirementController.text.trim(),
+                        );
+
+                        final hp = context.read<HomeProvider>();
+                        if (ok) {
+                          showSnackBar(hp.inquiryMessage ?? "Inquiry sent");
+                          navigationService.clearStackAndShow(Routes.homeScreen);
+                        } else {
+                          showSnackBar(hp.inquiryError ?? "Failed to send inquiry");
+                        }
+                      },
+                    );
                   },
                 ),
+
             ],
           ),
         ),
@@ -116,7 +146,7 @@ class _SendInquiryState extends State<SendInquiry> {
         }
       },
       validator: (value) =>
-          Validator.validateFullName(value, Strings.fullNameIsRequire),
+          Validator.validateFullName(value, Strings.fullNameIsRequire.tr()),
       onFieldSubmitted: (value) {},
     );
   }
@@ -164,6 +194,7 @@ class _SendInquiryState extends State<SendInquiry> {
     return AppTextFieldWidget(
       controller: productController,
       focusNode: productFN,
+      readOnly: true,
       textInputAction: TextInputAction.next,
       labelText: Strings.product.tr(),
       onTextChanged: (value) {

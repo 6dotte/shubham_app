@@ -6,7 +6,7 @@ import 'package:shubham_app/widget/widget.dart';
 import '../../utils/utils.dart';
 
 class CategoryAllProduct extends StatefulWidget {
-   const CategoryAllProduct({super.key});
+  const CategoryAllProduct({super.key});
 
   @override
   State<CategoryAllProduct> createState() => _CategoryAllProductState();
@@ -47,12 +47,17 @@ class _CategoryAllProductState extends State<CategoryAllProduct> {
                 const SizedBox(
                   width: 20,
                 ),
-                const Texts("NPK Fertilizer",fontSize: 35,fontFamily: semiBold,color: Palette.appButtonColor,),
+                const Texts(
+                  "NPK Fertilizer",
+                  fontSize: 35,
+                  fontFamily: semiBold,
+                  color: Palette.appButtonColor,
+                ),
               ],
             ),
             const SizedBox(height: 20),
-            searchWidget(),            const SizedBox(height: 15),
-
+            searchWidget(),
+            const SizedBox(height: 15),
             categoryList()
           ],
         ),
@@ -84,14 +89,12 @@ class _CategoryAllProductState extends State<CategoryAllProduct> {
       decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(16),
           color: Colors.white,
-          boxShadow:  [
+          boxShadow: [
             BoxShadow(
                 color: Colors.black.withOpacity(.25),
                 spreadRadius: 1,
-                blurRadius: 15
-            )
-          ]
-      ),
+                blurRadius: 15)
+          ]),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
@@ -123,20 +126,20 @@ class _CategoryAllProductState extends State<CategoryAllProduct> {
               ),
               Container(
                 height: 20,
-                padding: const EdgeInsets.symmetric(horizontal: 5), // horizontal only
+                padding: const EdgeInsets.symmetric(horizontal: 5),
+                // horizontal only
                 decoration: BoxDecoration(
                   color: Palette.appButtonColor,
                   borderRadius: BorderRadius.circular(15),
                 ),
                 alignment: Alignment.center,
-                child:  Texts(
+                child: Texts(
                   Strings.addToCart.tr(),
                   fontFamily: medium,
                   fontSize: 11,
                   color: Colors.white,
                 ),
               ),
-
             ],
           )
         ],
