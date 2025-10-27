@@ -1,5 +1,6 @@
 import 'package:shubham_app/model/models.dart';
 import 'package:shubham_app/model/news/news_model.dart';
+import 'package:shubham_app/model/points/points_model.dart';
 
 abstract class ApiService {
   Future<SignUpModel?> signUp(Map<String, dynamic> data);
@@ -20,4 +21,5 @@ abstract class ApiService {
 
   Future<ProductModel?> getProducts({int page = 1, String? search});
   Future<LogoutModel?> sendInquiry({Map<String, dynamic>? body});
+  Future<PointsModel?> fetchPoints({int page = 1});
 }

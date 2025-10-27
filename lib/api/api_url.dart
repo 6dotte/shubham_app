@@ -12,5 +12,6 @@ class ApiUrl{
   static const logOut = "${baseUrl}logout";
   static const news = "${baseUrl}news";
   static const sendInquiry = "${baseUrl}send_inquiry";
+  static const points = "${baseUrl}points";
 
 }

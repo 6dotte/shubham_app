@@ -4,6 +4,7 @@ import 'package:http/http.dart' as http;
 import 'package:shubham_app/api/api_abstract.dart';
 import 'package:shubham_app/model/models.dart';
 import 'package:shubham_app/model/news/news_model.dart';
+import 'package:shubham_app/model/points/points_model.dart';
 import 'package:shubham_app/utils/utils.dart';
 import 'api_url.dart';
 
@@ -175,4 +176,25 @@ class ApiData extends ApiService {
 
     return NewsModel.fromJson(jsonDecode(res.body));
   }
+
+  @override
+  Future<PointsModel?> fetchPoints({int page = 1}) async {
+    try {
+      final uri = Uri.parse(ApiUrl.points).replace(queryParameters: {
+        'page': '$page',
+      });
+      final res = await http.get(uri, headers: await headers());
+
+      if (res.statusCode == 200) {
+        return PointsModel.fromJson(jsonDecode(res.body));
+      } else {
+        print("fetchPoints failed: ${res.statusCode} ${res.body}");
+      }
+    } catch (e) {
+      print("fetchPoints e: $e");
+    }
+    return null;
+  }
+
+
 }

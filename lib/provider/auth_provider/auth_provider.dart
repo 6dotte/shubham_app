@@ -131,6 +131,7 @@ class AuthProvider with ChangeNotifier {
       sendOtpResponse = res;
       if (res.success == true) {
         print("otp ${sendOtpResponse!.data!.otp}");
+        showSnackBar(sendOtpResponse!.data!.otp);
         return true;
       } else {
         error = res.message ??Strings.failedToResendOtp.tr();

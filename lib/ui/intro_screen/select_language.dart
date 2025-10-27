@@ -58,52 +58,55 @@ class _SelectLanguageState extends State<SelectLanguage> {
           child: Column(
             children: [
               Expanded(
-                child: Column(
-                  children: [
-                    const SizedBox(height: 10),
-                     Texts(
-                     Strings.selectLanDes.tr(),
-                        fontSize: 21,
-                        fontFamily: semiBold,
-                    ),
-                    const SizedBox(height: 20),
-                    Center(
-                      child: Wrap(
-                        spacing: 50,
-                        runSpacing: 10,
-                        children: Strings.languageList.map((lang) {
-                          final code = lang['code']!;
-                          final name = lang['name']!;
-                          final isSelected = code == tempSelectedCode;
-                          return GestureDetector(
-                            onTap: () {
-                              setState(() {
-                                tempSelectedCode = code;
-                              });
-                            },
-                            child: Container(
-                              width: 151,
-                              height: 80,
-                              decoration: BoxDecoration(
-                                color: const Color(0xFFEBF9E8),
-                                border: Border.all(
-                                  color: isSelected ? Palette.appButtonColor : Colors.transparent,
-                                  width: 2,
-                                ),
-                                borderRadius: BorderRadius.circular(8),
-                              ),
-                              alignment: Alignment.center,
-                              child: Texts(
-                                name,
-                                fontSize: 20,
-                                fontFamily: regular,
-                                color: Palette.appButtonColor,
-                              ),
-                            ),
-                          );
-                        }).toList(),
+                child: SingleChildScrollView(
+                  child: Column(
+                    children: [
+                      const SizedBox(height: 10),
+                       Texts(
+                       Strings.selectLanDes.tr(),
+                          fontSize: 21,
+                          fontFamily: semiBold,
                       ),
-                    ),            ],
+                      const SizedBox(height: 20),
+                      Center(
+                        child: Wrap(
+                          spacing: 50,
+                          runSpacing: 10,
+                          children: Strings.languageList.map((lang) {
+                            final code = lang['code']!;
+                            final name = lang['name']!;
+                            final isSelected = code == tempSelectedCode;
+                            return GestureDetector(
+                              onTap: () {
+                                setState(() {
+                                  tempSelectedCode = code;
+                                });
+                              },
+                              child: Container(
+                                width: 151,
+                                height: 80,
+                                decoration: BoxDecoration(
+                                  color: const Color(0xFFEBF9E8),
+                                  border: Border.all(
+                                    color: isSelected ? Palette.appButtonColor : Colors.transparent,
+                                    width: 2,
+                                  ),
+                                  borderRadius: BorderRadius.circular(8),
+                                ),
+                                alignment: Alignment.center,
+                                child: Texts(
+                                  name,
+                                  fontSize: 20,
+                                  fontFamily: regular,
+                                  color: Palette.appButtonColor,
+                                ),
+                              ),
+                            );
+                          }).toList(),
+                        ),
+                      ),                              const SizedBox(height: 10),
+                    ],
+                  ),
                 ),
               ),
               AppButton(onPressed:onNext,text: Strings.next),

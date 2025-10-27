@@ -41,139 +41,145 @@ class _OtpVerificationState extends State<OtpVerification> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Padding(
-        padding: EdgeInsets.all(appPadding),
-        child: Column(
-          children: [
-            Expanded(
-              child: SingleChildScrollView(
-                child: Column(
-                  children: [
-                    const SizedBox(height: 25),
-                    Align(
-                      alignment: Alignment.centerLeft,
-                      child: Row(
-                        children: [
-                          GestureDetector(
-                              behavior: HitTestBehavior.opaque,
-                              onTap: () {
-                                navigationService.back();
-                              },
-                              child: Image.asset(Assets.pngBack)),
-                          const SizedBox(
-                            width: 12,
-                          ),
-                          Texts(
-                            Strings.otpVerification.tr(),
-                            fontSize: 25,
-                            fontFamily: semiBold,
-                          ),
-                        ],
+      body: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: () {
+          FocusScope.of(context).unfocus();
+        },
+        child: Padding(
+          padding: EdgeInsets.all(appPadding),
+          child: Column(
+            children: [
+              Expanded(
+                child: SingleChildScrollView(
+                  child: Column(
+                    children: [
+                      const SizedBox(height: 25),
+                      Align(
+                        alignment: Alignment.centerLeft,
+                        child: Row(
+                          children: [
+                            GestureDetector(
+                                behavior: HitTestBehavior.opaque,
+                                onTap: () {
+                                  navigationService.back();
+                                },
+                                child: Image.asset(Assets.pngBack)),
+                            const SizedBox(
+                              width: 12,
+                            ),
+                            Texts(
+                              Strings.otpVerification.tr(),
+                              fontSize: 25,
+                              fontFamily: semiBold,
+                            ),
+                          ],
+                        ),
                       ),
-                    ),
-                    const SizedBox(height: 25),
-                    Padding(
-                      padding: const EdgeInsets.only(top: 20.0, bottom: 16),
-                      child: Center(child: Image.asset(Assets.pngSignupImage)),
-                    ),
-                    const SizedBox(height: 24),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                      children: List.generate(4, (index) => _otpField(index)),
-                    ),
-                    const SizedBox(height: 30),
-                    RichText(
-                      textAlign: TextAlign.center,
-                      text: TextSpan(
-                        text: Strings.bySignUpYouAreAgreeToOur.tr(),
+                      const SizedBox(height: 25),
+                      Padding(
+                        padding: const EdgeInsets.only(top: 20.0, bottom: 16),
+                        child: Center(child: Image.asset(Assets.pngSignupImage)),
+                      ),
+                      const SizedBox(height: 24),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                        children: List.generate(4, (index) => _otpField(index)),
+                      ),
+                      const SizedBox(height: 30),
+                      RichText(
+                        textAlign: TextAlign.center,
+                        text: TextSpan(
+                          text: Strings.bySignUpYouAreAgreeToOur.tr(),
+                          style: const TextStyle(
+                              color: Colors.black,
+                              fontSize: 14,
+                              fontFamily: regular),
+                          children: [
+                            TextSpan(
+                              text: Strings.termsAndCondition.tr(),
+                              style: const TextStyle(
+                                  color: Palette.appButtonColor,
+                                  fontFamily: semiBold),
+                              recognizer: TapGestureRecognizer()
+                                ..onTap = () {
+                                  // TODO: Navigate to Terms screen
+                                },
+                            ),
+                            TextSpan(text: ' ${Strings.and.tr()} '),
+                            TextSpan(
+                              text: Strings.privacyPolicy.tr(),
+                              style: const TextStyle(
+                                  color: Palette.appButtonColor,
+                                  fontFamily: semiBold),
+                              recognizer: TapGestureRecognizer()
+                                ..onTap = () {
+                                  // TODO: Navigate to Privacy Policy screen
+                                },
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              if (MediaQuery.of(context).viewInsets.bottom == 0)
+                AppButton(
+                  text: Strings.verify.tr(),
+                  onPressed: onVerifyPressed,
+                ),
+              if (MediaQuery.of(context).viewInsets.bottom == 0)
+                const SizedBox(
+                  height: 8,
+                ),
+              if (MediaQuery.of(context).viewInsets.bottom == 0)
+                RichText(
+                  text: TextSpan(
+                    text: Strings.doNotReceiveTheOTP.tr(),
+                    style: const TextStyle(
+                        fontSize: 15, fontFamily: regular, color: Colors.black),
+                    children: <TextSpan>[
+                      TextSpan(
+                        text: " ${Strings.resend.tr()}",
+                        recognizer: TapGestureRecognizer()
+                          ..onTap = () async {
+                            final mobile = widget.user?.mobileNo ?? "";
+                            if (mobile.isEmpty) {
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                SnackBar(
+                                    content:
+                                        Text(Strings.missingMobileNumber.tr())),
+                              );
+                              return;
+                            }
+                            final ok = await context
+                                .read<AuthProvider>()
+                                .sendOtp(mobile);
+                            final prov = context.read<AuthProvider>();
+                            if (ok) {
+                              final msg = prov.sendOtpResponse?.message ??
+                                  Strings.otpSent.tr();
+                              ScaffoldMessenger.of(context)
+                                  .showSnackBar(SnackBar(content: Text(msg)));
+                            } else {
+                              final err =
+                                  prov.error ?? Strings.failedToResendOtp.tr();
+                              ScaffoldMessenger.of(context)
+                                  .showSnackBar(SnackBar(content: Text(err)));
+                            }
+                          },
                         style: const TextStyle(
-                            color: Colors.black,
-                            fontSize: 14,
-                            fontFamily: regular),
-                        children: [
-                          TextSpan(
-                            text: Strings.termsAndCondition.tr(),
-                            style: const TextStyle(
-                                color: Palette.appButtonColor,
-                                fontFamily: semiBold),
-                            recognizer: TapGestureRecognizer()
-                              ..onTap = () {
-                                // TODO: Navigate to Terms screen
-                              },
-                          ),
-                          TextSpan(text: ' ${Strings.and.tr()} '),
-                          TextSpan(
-                            text: Strings.privacyPolicy.tr(),
-                            style: const TextStyle(
-                                color: Palette.appButtonColor,
-                                fontFamily: semiBold),
-                            recognizer: TapGestureRecognizer()
-                              ..onTap = () {
-                                // TODO: Navigate to Privacy Policy screen
-                              },
-                          ),
-                        ],
+                          color: Palette.appButtonColor,
+                          fontSize: 15,
+                          fontFamily: medium,
+                        ),
                       ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-            if (MediaQuery.of(context).viewInsets.bottom == 0)
-              AppButton(
-                text: Strings.verify.tr(),
-                onPressed: onVerifyPressed,
-              ),
-            if (MediaQuery.of(context).viewInsets.bottom == 0)
-              const SizedBox(
-                height: 8,
-              ),
-            if (MediaQuery.of(context).viewInsets.bottom == 0)
-              RichText(
-                text: TextSpan(
-                  text: Strings.doNotReceiveTheOTP.tr(),
-                  style: const TextStyle(
-                      fontSize: 15, fontFamily: regular, color: Colors.black),
-                  children: <TextSpan>[
-                    TextSpan(
-                      text: " ${Strings.resend.tr()}",
-                      recognizer: TapGestureRecognizer()
-                        ..onTap = () async {
-                          final mobile = widget.user?.mobileNo ?? "";
-                          if (mobile.isEmpty) {
-                            ScaffoldMessenger.of(context).showSnackBar(
-                              SnackBar(
-                                  content:
-                                      Text(Strings.missingMobileNumber.tr())),
-                            );
-                            return;
-                          }
-                          final ok = await context
-                              .read<AuthProvider>()
-                              .sendOtp(mobile);
-                          final prov = context.read<AuthProvider>();
-                          if (ok) {
-                            final msg = prov.sendOtpResponse?.message ??
-                                Strings.otpSent.tr();
-                            ScaffoldMessenger.of(context)
-                                .showSnackBar(SnackBar(content: Text(msg)));
-                          } else {
-                            final err =
-                                prov.error ?? Strings.failedToResendOtp.tr();
-                            ScaffoldMessenger.of(context)
-                                .showSnackBar(SnackBar(content: Text(err)));
-                          }
-                        },
-                      style: const TextStyle(
-                        color: Palette.appButtonColor,
-                        fontSize: 15,
-                        fontFamily: medium,
-                      ),
-                    ),
-                  ],
-                ),
-              )
-          ],
+                    ],
+                  ),
+                )
+            ],
+          ),
         ),
       ),
     );
@@ -205,13 +211,18 @@ class _OtpVerificationState extends State<OtpVerification> {
             borderSide: const BorderSide(color: Colors.black),
           ),
         ),
-        onChanged: (value) {
-          if (value.isNotEmpty && index < 3) {
-            FocusScope.of(context).requestFocus(_focusNodes[index + 1]);
-          } else if (value.isEmpty && index > 0) {
-            FocusScope.of(context).requestFocus(_focusNodes[index - 1]);
+          onChanged: (value) {
+            if (value.isNotEmpty) {
+              if (index < 3) {
+                FocusScope.of(context).requestFocus(_focusNodes[index + 1]);
+              } else {
+                // Last field filled → close keyboard
+                FocusScope.of(context).unfocus();
+              }
+            } else if (value.isEmpty && index > 0) {
+              FocusScope.of(context).requestFocus(_focusNodes[index - 1]);
+            }
           }
-        },
       ),
     );
   }

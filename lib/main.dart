@@ -5,6 +5,7 @@ import 'package:overlay_support/overlay_support.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:shubham_app/di/locator.dart';
+import 'package:shubham_app/provider/home_provider/total_coin_provider.dart';
 import 'package:shubham_app/provider/provider.dart';
 import 'package:shubham_app/utils/utils.dart';
 import 'package:stacked_services/stacked_services.dart';
@@ -39,6 +40,7 @@ Future<void> main() async {
       ChangeNotifierProvider(create: (_) => HomeProvider()),
       ChangeNotifierProvider(create: (_) => NewsProvider()),
       ChangeNotifierProvider(create: (_) => SettingProvider()),
+      ChangeNotifierProvider(create: (_) => PointsProvider()),
     ], child: ShubhamApp()),
   ));
 }
